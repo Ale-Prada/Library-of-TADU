@@ -1,18 +1,18 @@
 ---
-name: Pruebas
-about: Diseñar o actualizar pruebas
-title: '#N [TEST] '
+name: Tests
+about: Design or update tests
+title: '[TEST] '
 labels: test
 assignees: ''
 ---
 
-<!-- Tras crear la Issue, sustituye #N por su número real. Asigna responsable, Milestone y Project. -->
+<!-- After creating the issue, assign an owner, milestone, and project. -->
 
-## ¿Qué queremos comprobar?
+## What should be tested?
 
-## ¿Cómo lo vamos a probar?
+## How should it be tested?
 
-## ¿Qué resultado esperamos?
+## What result do we expect?
 
-## ¿Cuándo estará terminada?
-- [ ] Escribe una condición que se pueda comprobar.
+## Definition of done
+- [ ] Add a verifiable acceptance criterion.

@@ -1,18 +1,18 @@
 ---
-name: Corrección de errores
-about: Notificar un error reproducible
-title: '#N [FIX] '
+name: Bug report
+about: Report a reproducible bug
+title: '[FIX] '
 labels: bug
 assignees: ''
 ---
 
-<!-- Tras crear la Issue, sustituye #N por su número real. Asigna responsable, Milestone y Project. -->
+<!-- After creating the issue, assign an owner, milestone, and project. -->
 
-## ¿Qué error ocurre?
+## What is the bug?
 
-## ¿Cómo se reproduce?
+## How can it be reproduced?
 
-## ¿Qué debería ocurrir?
+## What should happen instead?
 
-## ¿Cuándo estará terminada?
-- [ ] Escribe una condición que se pueda comprobar.
+## Definition of done
+- [ ] Add a verifiable acceptance criterion.

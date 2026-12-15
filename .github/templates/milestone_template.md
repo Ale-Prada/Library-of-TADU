@@ -1,11 +1,11 @@
 # Milestone
-Título: `vX.Y — Objetivo`
+Title: `vX.Y — Goal`
 
-## ¿Qué queremos conseguir?
+## What are we trying to achieve?
 
-## ¿Qué Issues debemos completar?
+## Which issues must be completed?
 - #N
 
-## ¿Para cuándo?
+## When is it due?
 
-<!-- Configura la fecha y vincula las Issues en GitHub. -->
+<!-- Set the due date and link the issues in GitHub. -->

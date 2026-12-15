@@ -1,11 +1,11 @@
 # Release
-Título: `vX.Y.Z — Nombre`
+Title: `vX.Y.Z — Name`
 Tag: `vX.Y.Z`
 
-## ¿Qué novedades incluye?
+## What is new?
 
-## ¿Qué errores corrige?
+## What bugs were fixed?
 
-## ¿Qué Issues se han completado?
+## Which issues were completed?
 
-## ¿Cómo se instala o utiliza?
+## How do I install or use it?

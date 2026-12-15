@@ -1,18 +1,18 @@
 ---
-name: Refactorización
-about: Mejorar el código sin cambiar su comportamiento
-title: '#N [REFACTOR] '
+name: Refactor
+about: Improve the code without changing its behavior
+title: '[REFACTOR] '
 labels: refactor
 assignees: ''
 ---
 
-<!-- Tras crear la Issue, sustituye #N por su número real. Asigna responsable, Milestone y Project. -->
+<!-- After creating the issue, assign an owner, milestone, and project. -->
 
-## ¿Qué código queremos mejorar?
+## Which code should be improved?
 
-## ¿Cómo lo vamos a mejorar?
+## How should it be improved?
 
-## ¿Cómo comprobamos que sigue funcionando igual?
+## How will we verify that behavior remains unchanged?
 
-## ¿Cuándo estará terminada?
-- [ ] Escribe una condición que se pueda comprobar.
+## Definition of done
+- [ ] Add a verifiable acceptance criterion.

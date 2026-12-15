@@ -1,12 +1,12 @@
-<!-- Título: [TIPO] Descripción (#N) -->
-## ¿Qué Issue resuelve?
-<!-- PR de una rama de Issue a develop: Refs #N. PR de develop a main: Closes #N por cada Issue completada. -->
+<!-- Title: [TYPE] Description (#N) -->
+## Which issue does this resolve?
+<!-- An issue branch pull request to develop: Refs #N. A develop-to-main pull request: Closes #N for each completed issue. -->
 
-## ¿Qué has cambiado?
+## What changed?
 
-## ¿Cómo lo has probado?
+## How was it tested?
 
-## Antes de integrar
-- [ ] He comprobado que funciona.
-- [ ] He revisado personalmente los cambios de esta Pull Request.
-- [ ] No he incluido archivos innecesarios ni secretos.
+## Before merging
+- [ ] I verified that it works.
+- [ ] I personally reviewed the changes in this pull request.
+- [ ] I have not included unnecessary files or secrets.

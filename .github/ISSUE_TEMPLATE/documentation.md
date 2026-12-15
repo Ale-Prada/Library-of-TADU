@@ -1,16 +1,16 @@
 ---
-name: Documentación
-about: Crear o actualizar documentación
-title: '#N [DOCS] '
+name: Documentation
+about: Create or update documentation
+title: '[DOCS] '
 labels: documentation
 assignees: ''
 ---
 
-<!-- Tras crear la Issue, sustituye #N por su número real. Asigna responsable, Milestone y Project. -->
+<!-- After creating the issue, assign an owner, milestone, and project. -->
 
-## ¿Qué documento hay que crear o modificar?
+## Which document needs to be created or updated?
 
-## ¿Qué información debe incluir?
+## What information should it include?
 
-## ¿Cuándo estará terminada?
-- [ ] Escribe una condición que se pueda comprobar.
+## Definition of done
+- [ ] Add a verifiable acceptance criterion.
