@@ -1,4 +1,4 @@
-# Biblioteca-FP v1.0
+# Libreria de TADU v1.0
 
 Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, prestar, devolver y eliminar libros disponibles. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
 
