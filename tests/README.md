@@ -1,20 +1,20 @@
-# Pruebas de Biblioteca-FP
+# Library-FP tests
 
-Ejecutar las pruebas automatizadas indicadas en el README principal. No requieren dependencias adicionales.
+Run the automated tests described in the main README. No additional dependencies are required.
 
-## Casos manuales iniciales
+## Initial manual test cases
 
-| ID | Acción | Resultado esperado |
+| ID | Action | Expected result |
 |---|---|---|
-| T01 | Arrancar y listar | Dos libros disponibles de ejemplo. |
-| T02 | Añadir libro con título y autor | Nuevo libro con ID único. |
-| T03 | Prestar libro disponible | Figura el nombre del prestatario. |
-| T04 | Intentar volver a prestar ese libro | Operación rechazada. |
-| T05 | Intentar eliminar libro prestado | Operación rechazada. |
-| T06 | Devolver libro | Disponible de nuevo. |
-| T07 | Eliminar libro disponible | Desaparece del catálogo. |
-| T08 | Introducir ID inexistente o texto en lugar del ID | Mensaje de error; el programa continúa. |
-| T09 | Introducir título vacío | Alta rechazada. |
-| T10 | Salir y reiniciar | Se restaura el catálogo inicial (no hay persistencia). |
+| T01 | Start the application and list books | Two sample books are available. |
+| T02 | Add a book with a title and author | A new book with a unique ID appears. |
+| T03 | Lend an available book | The borrower's name is displayed. |
+| T04 | Try to lend that book again | The operation is rejected. |
+| T05 | Try to remove a book on loan | The operation is rejected. |
+| T06 | Return a book | It becomes available again. |
+| T07 | Remove an available book | It disappears from the catalog. |
+| T08 | Enter a nonexistent ID or text instead of an ID | An error message appears and the application continues. |
+| T09 | Enter an empty title | The book is not added. |
+| T10 | Exit and restart | The initial catalog is restored (there is no persistence). |
 
-Para cada nueva Milestone, añadir casos de prueba y registrar resultados esperados, obtenidos y PASS/FAIL.
+For each new milestone, add test cases and record expected results, actual results, and PASS/FAIL.

@@ -1,20 +1,20 @@
 # Commits
 
-Formato: `tipo: descripción breve (#N)`
+Format: `type: short description (#N)`
 
-Describe un cambio concreto. Usa el número real de la Issue.
+Describe one concrete change. Use the actual issue number.
 
-| Tipo | Para qué sirve | Ejemplo |
+| Type | Purpose | Example |
 |---|---|---|
-| `feat` | Nueva funcionalidad | `feat: añadir registro de usuarios (#12)` |
-| `fix` | Corrección de errores | `fix: corregir inicio de sesión (#12)` |
-| `docs` | Documentación | `docs: actualizar manual (#12)` |
-| `refactor` | Refactorización | `refactor: separar funciones (#12)` |
-| `test` | Pruebas | `test: comprobar validación (#12)` |
-| `perf` | Rendimiento | `perf: optimizar búsqueda (#12)` |
-| `style` | Formato del código | `style: ajustar indentación (#12)` |
-| `chore` | Mantenimiento | `chore: actualizar gitignore (#12)` |
-| `build` | Compilación y dependencias | `build: actualizar dependencias (#12)` |
-| `ci` | Integración continua | `ci: configurar pruebas automáticas (#12)` |
-| `security` | Seguridad | `security: validar entradas (#12)` |
-| `revert` | Reversión | `revert: revertir cambio anterior (#12)` |
+| `feat` | New feature | `feat: add borrower search (#12)` |
+| `fix` | Bug fix | `fix: correct login validation (#12)` |
+| `docs` | Documentation | `docs: update user guide (#12)` |
+| `refactor` | Refactoring | `refactor: split service methods (#12)` |
+| `test` | Tests | `test: check input validation (#12)` |
+| `perf` | Performance | `perf: optimize catalog search (#12)` |
+| `style` | Code formatting | `style: adjust indentation (#12)` |
+| `chore` | Maintenance | `chore: update gitignore (#12)` |
+| `build` | Build and dependencies | `build: update dependencies (#12)` |
+| `ci` | Continuous integration | `ci: configure automated tests (#12)` |
+| `security` | Security | `security: validate input (#12)` |
+| `revert` | Revert | `revert: revert previous change (#12)` |

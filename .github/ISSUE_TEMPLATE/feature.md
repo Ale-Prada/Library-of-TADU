@@ -1,18 +1,18 @@
 ---
-name: Nueva funcionalidad
-about: Proponer una nueva funcionalidad
-title: '#N [FEATURE] '
+name: Feature request
+about: Propose a new feature
+title: '[FEATURE] '
 labels: enhancement
 assignees: ''
 ---
 
-<!-- Tras crear la Issue, sustituye #N por su número real. Asigna responsable, Milestone y Project. -->
+<!-- After creating the issue, assign an owner, milestone, and project. -->
 
-## ¿Qué queremos añadir?
+## What should be added?
 
-## ¿Para qué sirve?
+## What problem does it solve?
 
-## ¿Cómo sabemos que funciona?
+## How will we know it works?
 
-## ¿Cuándo estará terminada?
-- [ ] Escribe una condición que se pueda comprobar.
+## Definition of done
+- [ ] Add a verifiable acceptance criterion.
