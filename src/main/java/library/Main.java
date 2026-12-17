@@ -71,13 +71,37 @@ public class Main {
         String requestedPath = read(input, "Output file name/path (blank for " + format.defaultFilename() + "): ").strip();
         try {
             Path destination = Path.of(requestedPath.isEmpty() ? format.defaultFilename() : requestedPath);
-            CatalogExporter.export(library.list(), destination, format);
-            System.out.println(format.displayName() + " catalog exported to " + destination.toAbsolutePath().normalize());
+            CatalogExporter.ExportResult result = CatalogExporter.exportWithConfirmation(
+                    library.list(), destination, format, new CatalogExporter.Confirmation() {
+                        @Override
+                        public boolean confirmExport(ExportPreview preview) {
+                            System.out.println("Export preview:");
+                            System.out.println("Format: " + preview.format().displayName());
+                            System.out.println("Destination: " + preview.destination());
+                            System.out.println("Books: " + preview.bookCount());
+                            return confirmed(read(input, "Write this export? [y/N]: "));
+                        }
+
+                        @Override
+                        public boolean confirmOverwrite(ExportPreview preview) {
+                            System.out.println("The destination already exists: " + preview.destination());
+                            return confirmed(read(input, "Overwrite this file? [y/N]: "));
+                        }
+                    });
+            switch (result) {
+                case EXPORTED -> System.out.println("Catalog exported to " + destination.toAbsolutePath().normalize());
+                case CANCELLED -> System.out.println("Export cancelled. No files were changed.");
+                case OVERWRITE_DECLINED -> System.out.println("Overwrite declined. The existing file was not changed.");
+            }
         } catch (IllegalArgumentException ex) {
             System.out.println("Invalid file path. Enter a valid file name or path and try again.");
         } catch (IOException | SecurityException ex) {
             System.out.println("Could not write the export. Check that the destination folder exists and is writable, then try again.");
         }
+    }
+
+    private static boolean confirmed(String answer) {
+        return answer.strip().equalsIgnoreCase("y") || answer.strip().equalsIgnoreCase("yes");
     }
 
     private static String read(Scanner input, String prompt) {
