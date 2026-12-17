@@ -24,7 +24,7 @@ javac -version
 Unzip the archive or clone the repository. Open the repository root in VS Code and run the following in a terminal (Windows, Linux, or macOS):
 
 ```sh
-javac -encoding UTF-8 -d out src/main/java/library/Book.java src/main/java/library/Library.java src/main/java/library/Main.java
+javac -encoding UTF-8 -d out src/main/java/library/Book.java src/main/java/library/Library.java src/main/java/library/CatalogExporter.java src/main/java/library/ExportFormat.java src/main/java/library/ExportPreview.java src/main/java/library/Main.java
 java -cp out library.Main
 ```
 
@@ -39,13 +39,40 @@ java -cp out library.Main
 | 3 | Lend an available book by ID and borrower name. |
 | 4 | Return a book by ID. |
 | 5 | Remove an available book by ID. |
+| 6 | Export the current catalog as UTF-8 plain text or CSV. |
 | 0 | Exit. |
+
+### Export the catalog
+
+Choose option 6 to export the current catalog. Select **Plain text** or **CSV**, then enter the output file name or path. If you leave the path empty, the default is `library-export.txt` for plain text or `library-export.csv` for CSV. Relative paths are resolved from the application's working directory. The export is written as UTF-8.
+
+Before saving, the application previews the selected format, normalized destination, and number of books. Confirm to continue or cancel to return to the menu without changing the destination. If the destination already exists, a separate overwrite confirmation is required; declining it leaves the existing file unchanged.
+
+Plain-text files have a header and one row per book:
+
+```text
+ID | Title | Author | Status
+1 | Don Quixote | Miguel de Cervantes | Available
+2 | The Metamorphosis | Franz Kafka | Lent to Alex
+```
+
+CSV uses the same information with a header row. Every field is quoted; quotes inside values are doubled:
+
+```csv
+"ID","Title","Author","Status"
+"1","Don Quixote","Miguel de Cervantes","Available"
+"2","The Metamorphosis","Franz Kafka","Lent to Alex"
+```
+
+CSV files have the columns `ID`, `Title`, `Author`, and `Status`; fields are quoted and embedded quotes are escaped. The export is a snapshot for sharing or saving; it is not automatically imported when the application starts and does not replace the in-memory catalog. If a format is not recognized, select Plain text or CSV. If saving fails, check that the destination folder exists and is writable, that the destination is a file rather than a folder, and that the file is not blocked by another application. Choose a different path if needed, then retry from the menu.
 
 ## 4. Project structure
 
 - `src/main/java/library/Main.java`: console menu and input/output.
 - `src/main/java/library/Book.java`: book data model.
 - `src/main/java/library/Library.java`: catalog, loans, and validation.
+- `src/main/java/library/CatalogExporter.java`: text/CSV serialization and guarded file writing.
+- `src/main/java/library/ExportFormat.java` and `ExportPreview.java`: export choices and pre-save details.
 - `docs/`: architecture and future-version documentation.
 - `tests/`: starter tests and future test reports.
 - `.github/`: issue, pull request, branch, commit, milestone, and release templates and guidance.
