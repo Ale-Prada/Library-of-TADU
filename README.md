@@ -39,7 +39,12 @@ java -cp out library.Main
 | 3 | Lend an available book by ID and borrower name. |
 | 4 | Return a book by ID. |
 | 5 | Remove an available book by ID. |
+| 6 | Export the current catalog to a UTF-8 text file. |
 | 0 | Exit. |
+
+### Export the catalog
+
+Choose option 6 to write the current catalog to `library-export.txt` in the application's working directory. The export is a snapshot for sharing or saving; it is not automatically imported when the application starts and does not replace the in-memory catalog.
 
 ## 4. Project structure
 
