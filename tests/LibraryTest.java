@@ -33,7 +33,34 @@ public class LibraryTest {
         check(invalid && library.list().size() == 1, "Rejecting an empty title");
         testTextExport();
         testExportFailureDoesNotDamageCatalog();
+        testConfigurableExport();
         System.out.println(tests + " tests passed.");
+    }
+
+    private static void testConfigurableExport() throws Exception {
+        Path directory = Files.createTempDirectory("library-configurable-export");
+        Path textFile = directory.resolve("selected-catalog.txt");
+        Path csvFile = directory.resolve("selected-catalog.csv");
+        try {
+            Library catalog = new Library();
+            Book book = catalog.add("The \"Quoted\", Book", "Writer, Jr.");
+            catalog.lend(book.id(), "Alex \"A.\"");
+            CatalogExporter.export(catalog.list(), textFile, ExportFormat.TEXT);
+            CatalogExporter.export(catalog.list(), csvFile, ExportFormat.CSV);
+
+            String text = Files.readString(textFile, StandardCharsets.UTF_8);
+            check(Files.exists(textFile) && text.contains("1 | The \"Quoted\", Book | Writer, Jr. | Lent to Alex \"A.\""),
+                    "Writing text export to the selected destination");
+            String csv = Files.readString(csvFile, StandardCharsets.UTF_8);
+            String expectedCsv = "\"ID\",\"Title\",\"Author\",\"Status\"\n"
+                    + "\"1\",\"The \"\"Quoted\"\", Book\",\"Writer, Jr.\",\"Lent to Alex \"\"A.\"\"\"\n";
+            check(Files.exists(csvFile) && csv.equals(expectedCsv),
+                    "Writing escaped CSV fields and loan status to the selected destination");
+        } finally {
+            Files.deleteIfExists(textFile);
+            Files.deleteIfExists(csvFile);
+            Files.deleteIfExists(directory);
+        }
     }
 
     private static void testExportFailureDoesNotDamageCatalog() throws Exception {
