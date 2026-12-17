@@ -44,7 +44,9 @@ java -cp out library.Main
 
 ### Export the catalog
 
-Choose option 6 to write the current catalog to `library-export.txt` in the application's working directory. The first release uses UTF-8 plain text with a header and one row per book:
+Choose option 6 to export the current catalog. Select **Plain text** or **CSV**, then enter the output file name or path. If you leave the path empty, the default is `library-export.txt` for plain text or `library-export.csv` for CSV. Relative paths are resolved from the application's working directory. The export is written as UTF-8.
+
+Plain-text files have a header and one row per book:
 
 ```text
 ID | Title | Author | Status
@@ -52,7 +54,7 @@ ID | Title | Author | Status
 2 | The Metamorphosis | Franz Kafka | Lent to Alex
 ```
 
-The export is a snapshot for sharing or saving; it is not automatically imported when the application starts and does not replace the in-memory catalog. If saving fails, check that the working directory is writable and that `library-export.txt` is not blocked by another application, then retry from the menu.
+CSV files have the columns `ID`, `Title`, `Author`, and `Status`; fields are quoted and embedded quotes are escaped. The export is a snapshot for sharing or saving; it is not automatically imported when the application starts and does not replace the in-memory catalog. If a format is not recognized, select Plain text or CSV. If saving fails, check that the destination folder exists and is writable, that the file is not blocked by another application, and then retry from the menu.
 
 ## 4. Project structure
 
