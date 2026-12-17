@@ -46,6 +46,8 @@ java -cp out library.Main
 
 Choose option 6 to export the current catalog. Select **Plain text** or **CSV**, then enter the output file name or path. If you leave the path empty, the default is `library-export.txt` for plain text or `library-export.csv` for CSV. Relative paths are resolved from the application's working directory. The export is written as UTF-8.
 
+Before saving, the application previews the selected format, normalized destination, and number of books. Confirm to continue or cancel to return to the menu without changing the destination. If the destination already exists, a separate overwrite confirmation is required; declining it leaves the existing file unchanged.
+
 Plain-text files have a header and one row per book:
 
 ```text
