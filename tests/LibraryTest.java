@@ -34,7 +34,33 @@ public class LibraryTest {
         testTextExport();
         testExportFailureDoesNotDamageCatalog();
         testConfigurableExport();
+        testInvalidFormatAndDestination();
         System.out.println(tests + " tests passed.");
+    }
+
+    private static void testInvalidFormatAndDestination() throws Exception {
+        boolean invalidFormat = false;
+        try {
+            ExportFormat.fromChoice("9");
+        } catch (IllegalArgumentException ex) {
+            invalidFormat = true;
+        }
+        check(invalidFormat, "Rejecting an unsupported export format selection");
+
+        Path directory = Files.createTempDirectory("library-invalid-export-target");
+        try {
+            Library catalog = new Library();
+            catalog.add("Book", "Author");
+            boolean writeFailed = false;
+            try {
+                CatalogExporter.export(catalog.list(), directory, ExportFormat.CSV);
+            } catch (java.io.IOException ex) {
+                writeFailed = true;
+            }
+            check(writeFailed, "Reporting a CSV write failure for a non-file destination");
+        } finally {
+            Files.deleteIfExists(directory);
+        }
     }
 
     private static void testConfigurableExport() throws Exception {
