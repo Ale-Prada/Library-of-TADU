@@ -35,7 +35,41 @@ public class LibraryTest {
         testExportFailureDoesNotDamageCatalog();
         testConfigurableExport();
         testInvalidFormatAndDestination();
+        testPreviewAndCancellation();
         System.out.println(tests + " tests passed.");
+    }
+
+    private static void testPreviewAndCancellation() throws Exception {
+        Path directory = Files.createTempDirectory("library-export-preview");
+        Path target = directory.resolve("preview.csv");
+        try {
+            Library catalog = new Library();
+            catalog.add("Previewed", "Writer");
+            final ExportPreview[] seenPreview = new ExportPreview[1];
+            CatalogExporter.ExportResult result = CatalogExporter.exportWithConfirmation(
+                    catalog.list(), target, ExportFormat.CSV, new CatalogExporter.Confirmation() {
+                        @Override
+                        public boolean confirmExport(ExportPreview preview) {
+                            seenPreview[0] = preview;
+                            return false;
+                        }
+
+                        @Override
+                        public boolean confirmOverwrite(ExportPreview preview) {
+                            throw new AssertionError("An overwrite prompt is not expected for a cancelled export.");
+                        }
+                    });
+            check(seenPreview[0] != null
+                            && seenPreview[0].format() == ExportFormat.CSV
+                            && seenPreview[0].destination().equals(target.toAbsolutePath().normalize())
+                            && seenPreview[0].bookCount() == 1,
+                    "Preview includes format, normalized target, and book count");
+            check(result == CatalogExporter.ExportResult.CANCELLED && !Files.exists(target),
+                    "Cancelling a new export does not create a file");
+        } finally {
+            Files.deleteIfExists(target);
+            Files.deleteIfExists(directory);
+        }
     }
 
     private static void testInvalidFormatAndDestination() throws Exception {
