@@ -32,7 +32,27 @@ public class LibraryTest {
         try { library.add(" ", "Author"); } catch (IllegalArgumentException ex) { invalid = true; }
         check(invalid && library.list().size() == 1, "Rejecting an empty title");
         testTextExport();
+        testExportFailureDoesNotDamageCatalog();
         System.out.println(tests + " tests passed.");
+    }
+
+    private static void testExportFailureDoesNotDamageCatalog() throws Exception {
+        Path directory = Files.createTempDirectory("library-export-failure");
+        try {
+            Library catalog = new Library();
+            catalog.add("Still here", "A. Writer");
+            boolean failed = false;
+            try {
+                CatalogExporter.exportText(catalog.list(), directory);
+            } catch (java.io.IOException ex) {
+                failed = true;
+            }
+            check(failed, "Reporting an invalid export destination");
+            check(catalog.list().size() == 1 && catalog.add("Usable", "After failure") != null,
+                    "Keeping the catalog usable after an export failure");
+        } finally {
+            Files.deleteIfExists(directory);
+        }
     }
 
     private static void testTextExport() throws Exception {
