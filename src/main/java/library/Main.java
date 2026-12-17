@@ -1,5 +1,7 @@
 package library;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Scanner;
 
 /** Console interface. */
@@ -11,7 +13,7 @@ public class Main {
         try (Scanner input = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n=== Library-FP v1.0 ===");
-                System.out.println("1. List books\n2. Add a book\n3. Lend a book\n4. Return a book\n5. Remove a book\n0. Exit");
+                System.out.println("1. List books\n2. Add a book\n3. Lend a book\n4. Return a book\n5. Remove a book\n6. Export catalog\n0. Exit");
                 System.out.print("Option: ");
                 if (!input.hasNextLine()) return;
                 String option = input.nextLine().strip();
@@ -42,6 +44,15 @@ public class Main {
                         case "5" -> {
                             int id = Integer.parseInt(read(input, "ID: "));
                             System.out.println(library.remove(id) ? "Book removed." : "Book not found or currently on loan.");
+                        }
+                        case "6" -> {
+                            Path destination = Path.of(CatalogExporter.DEFAULT_TEXT_FILENAME);
+                            try {
+                                CatalogExporter.exportText(library.list(), destination);
+                                System.out.println("Catalog exported to " + destination.toAbsolutePath().normalize());
+                            } catch (IOException | SecurityException ex) {
+                                System.out.println("Could not write the export. Check that the working directory is writable, then try again.");
+                            }
                         }
                         case "0" -> { System.out.println("Goodbye."); return; }
                         default -> System.out.println("Invalid option.");
