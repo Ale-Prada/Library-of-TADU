@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
+import java.util.Objects;
 
 /** Writes catalog snapshots to disk. */
 public final class CatalogExporter {
@@ -17,6 +18,30 @@ public final class CatalogExporter {
     public static void export(List<Book> books, Path destination, ExportFormat format) throws IOException {
         Files.writeString(destination, serialize(books, format), StandardCharsets.UTF_8,
                 StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
+    }
+
+    /** Writes a snapshot only after confirmation and protects existing files from accidental replacement. */
+    public static ExportResult exportWithConfirmation(List<Book> books, Path destination, ExportFormat format,
+                                                       Confirmation confirmation) throws IOException {
+        Objects.requireNonNull(books, "books");
+        Objects.requireNonNull(confirmation, "confirmation");
+        String content = serialize(books, format);
+        ExportPreview preview = new ExportPreview(format, destination, books.size());
+        if (!confirmation.confirmExport(preview)) return ExportResult.CANCELLED;
+
+        boolean destinationExists = Files.exists(preview.destination());
+        if (destinationExists && !confirmation.confirmOverwrite(preview)) return ExportResult.OVERWRITE_DECLINED;
+
+        if (destinationExists) {
+            Files.writeString(preview.destination(), content, StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
+        } else {
+            // CREATE_NEW makes the no-overwrite guarantee safe even if another process creates the path
+            // after the existence check and before the write.
+            Files.writeString(preview.destination(), content, StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+        }
+        return ExportResult.EXPORTED;
     }
 
     /** Keeps the simple text-export entry point for callers that need the initial default. */
@@ -60,5 +85,16 @@ public final class CatalogExporter {
 
     private static String csv(String value) {
         return "\"" + value.replace("\"", "\"\"") + "\"";
+    }
+
+    public enum ExportResult {
+        EXPORTED,
+        CANCELLED,
+        OVERWRITE_DECLINED
+    }
+
+    public interface Confirmation {
+        boolean confirmExport(ExportPreview preview);
+        boolean confirmOverwrite(ExportPreview preview);
     }
 }
