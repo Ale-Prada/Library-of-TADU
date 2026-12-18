@@ -41,6 +41,20 @@ java -cp out library.Main
 | 5 | Remove an available book by ID. |
 | 0 | Exit. |
 
+### Export the catalog
+
+Choose option 6 to export the current catalog. Select **Plain text** or **CSV**, then enter the output file name or path. If you leave the path empty, the default is `library-export.txt` for plain text or `library-export.csv` for CSV. Relative paths are resolved from the application's working directory. The export is written as UTF-8.
+
+Plain-text files have a header and one row per book:
+
+```text
+ID | Title | Author | Status
+1 | Don Quixote | Miguel de Cervantes | Available
+2 | The Metamorphosis | Franz Kafka | Lent to Alex
+```
+
+CSV files have the columns `ID`, `Title`, `Author`, and `Status`; fields are quoted and embedded quotes are escaped. The export is a snapshot for sharing or saving; it is not automatically imported when the application starts and does not replace the in-memory catalog. If a format is not recognized, select Plain text or CSV. If saving fails, check that the destination folder exists and is writable, that the file is not blocked by another application, and then retry from the menu.
+
 ## 4. Project structure
 
 - `src/main/java/library/Main.java`: console menu and input/output.
