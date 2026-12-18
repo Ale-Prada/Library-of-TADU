@@ -24,7 +24,7 @@ javac -version
 Unzip the archive or clone the repository. Open the repository root in VS Code and run the following in a terminal (Windows, Linux, or macOS):
 
 ```sh
-javac -encoding UTF-8 -d out src/main/java/library/Book.java src/main/java/library/Library.java src/main/java/library/Main.java
+javac -encoding UTF-8 -d out src/main/java/library/Book.java src/main/java/library/Library.java src/main/java/library/CatalogExporter.java src/main/java/library/ExportFormat.java src/main/java/library/ExportPreview.java src/main/java/library/Main.java
 java -cp out library.Main
 ```
 
@@ -39,7 +39,7 @@ java -cp out library.Main
 | 3 | Lend an available book by ID and borrower name. |
 | 4 | Return a book by ID. |
 | 5 | Remove an available book by ID. |
-| 6 | Export the current catalog to a UTF-8 text file. |
+| 6 | Export the current catalog as UTF-8 plain text or CSV. |
 | 0 | Exit. |
 
 ### Export the catalog
@@ -71,6 +71,8 @@ CSV files have the columns `ID`, `Title`, `Author`, and `Status`; fields are quo
 - `src/main/java/library/Main.java`: console menu and input/output.
 - `src/main/java/library/Book.java`: book data model.
 - `src/main/java/library/Library.java`: catalog, loans, and validation.
+- `src/main/java/library/CatalogExporter.java`: text/CSV serialization and guarded file writing.
+- `src/main/java/library/ExportFormat.java` and `ExportPreview.java`: export choices and pre-save details.
 - `docs/`: architecture and future-version documentation.
 - `tests/`: starter tests and future test reports.
 - `.github/`: issue, pull request, branch, commit, milestone, and release templates and guidance.
