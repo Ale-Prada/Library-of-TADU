@@ -64,7 +64,7 @@ CSV uses the same information with a header row. Every field is quoted; quotes i
 "2","The Metamorphosis","Franz Kafka","Lent to Alex"
 ```
 
-CSV files have the columns `ID`, `Title`, `Author`, and `Status`; fields are quoted and embedded quotes are escaped. The export is a snapshot for sharing or saving; it is not automatically imported when the application starts and does not replace the in-memory catalog. If a format is not recognized, select Plain text or CSV. If saving fails, check that the destination folder exists and is writable, that the file is not blocked by another application, and then retry from the menu.
+CSV files have the columns `ID`, `Title`, `Author`, and `Status`; fields are quoted and embedded quotes are escaped. The export is a snapshot for sharing or saving; it is not automatically imported when the application starts and does not replace the in-memory catalog. If a format is not recognized, select Plain text or CSV. If saving fails, check that the destination folder exists and is writable, that the destination is a file rather than a folder, and that the file is not blocked by another application. Choose a different path if needed, then retry from the menu.
 
 ## 4. Project structure
 
