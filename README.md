@@ -44,7 +44,15 @@ java -cp out library.Main
 
 ### Export the catalog
 
-Choose option 6 to write the current catalog to `library-export.txt` in the application's working directory. The export is a snapshot for sharing or saving; it is not automatically imported when the application starts and does not replace the in-memory catalog.
+Choose option 6 to write the current catalog to `library-export.txt` in the application's working directory. The first release uses UTF-8 plain text with a header and one row per book:
+
+```text
+ID | Title | Author | Status
+1 | Don Quixote | Miguel de Cervantes | Available
+2 | The Metamorphosis | Franz Kafka | Lent to Alex
+```
+
+The export is a snapshot for sharing or saving; it is not automatically imported when the application starts and does not replace the in-memory catalog. If saving fails, check that the working directory is writable and that `library-export.txt` is not blocked by another application, then retry from the menu.
 
 ## 4. Project structure
 
