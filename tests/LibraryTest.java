@@ -1,5 +1,10 @@
 import library.Book;
+import library.CatalogExporter;
 import library.Library;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class LibraryTest {
     private static int tests = 0;
@@ -10,7 +15,7 @@ public class LibraryTest {
         System.out.println("PASS: " + name);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         Library library = new Library();
         Book first = library.add("Book A", "Author A");
         Book second = library.add("Book B", "Author B");
@@ -26,6 +31,52 @@ public class LibraryTest {
         boolean invalid = false;
         try { library.add(" ", "Author"); } catch (IllegalArgumentException ex) { invalid = true; }
         check(invalid && library.list().size() == 1, "Rejecting an empty title");
+        testTextExport();
+        testExportFailureDoesNotDamageCatalog();
         System.out.println(tests + " tests passed.");
+    }
+
+    private static void testExportFailureDoesNotDamageCatalog() throws Exception {
+        Path directory = Files.createTempDirectory("library-export-failure");
+        try {
+            Library catalog = new Library();
+            catalog.add("Still here", "A. Writer");
+            boolean failed = false;
+            try {
+                CatalogExporter.exportText(catalog.list(), directory);
+            } catch (java.io.IOException ex) {
+                failed = true;
+            }
+            check(failed, "Reporting an invalid export destination");
+            check(catalog.list().size() == 1 && catalog.add("Usable", "After failure") != null,
+                    "Keeping the catalog usable after an export failure");
+        } finally {
+            Files.deleteIfExists(directory);
+        }
+    }
+
+    private static void testTextExport() throws Exception {
+        Path directory = Files.createTempDirectory("library-export-tests");
+        Path exportFile = directory.resolve("catalog.txt");
+        try {
+            Library catalog = new Library();
+            Book available = catalog.add("Book One", "Author One");
+            Book lent = catalog.add("Book Two", "Author Two");
+            catalog.lend(lent.id(), "Jordan");
+            CatalogExporter.exportText(catalog.list(), exportFile);
+            String expected = "ID | Title | Author | Status\n"
+                    + "1 | Book One | Author One | Available\n"
+                    + "2 | Book Two | Author Two | Lent to Jordan\n";
+            check(Files.readString(exportFile, StandardCharsets.UTF_8).equals(expected),
+                    "Exporting available and lent books as UTF-8 text");
+
+            Library emptyCatalog = new Library();
+            CatalogExporter.exportText(emptyCatalog.list(), exportFile);
+            check(Files.readString(exportFile, StandardCharsets.UTF_8).equals("ID | Title | Author | Status\n"),
+                    "Exporting an empty catalog with its header");
+        } finally {
+            Files.deleteIfExists(exportFile);
+            Files.deleteIfExists(directory);
+        }
     }
 }
