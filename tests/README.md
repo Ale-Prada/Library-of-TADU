@@ -16,5 +16,8 @@ Run the automated tests described in the main README. No additional dependencies
 | T08 | Enter a nonexistent ID or text instead of an ID | An error message appears and the application continues. |
 | T09 | Enter an empty title | The book is not added. |
 | T10 | Exit and restart | The initial catalog is restored (there is no persistence). |
+| T11 | Export a catalog with available and lent books | `library-export.txt` contains the header, book details, and availability/borrower status in UTF-8. |
+| T12 | Export an empty catalog | The file contains its header and no book rows. |
+| T13 | Export when the working directory cannot be written | A helpful error appears; the application remains usable. |
 
 For each new milestone, add test cases and record expected results, actual results, and PASS/FAIL.
