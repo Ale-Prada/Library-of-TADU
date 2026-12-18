@@ -16,5 +16,6 @@ Run the automated tests described in the main README. No additional dependencies
 | T08 | Enter a nonexistent ID or text instead of an ID | An error message appears and the application continues. |
 | T09 | Enter an empty title | The book is not added. |
 | T10 | Exit and restart | The initial catalog is restored (there is no persistence). |
+| T11 | Choose Export catalog | A UTF-8 `library-export.txt` snapshot is created in the working directory. |
 
 For each new milestone, add test cases and record expected results, actual results, and PASS/FAIL.
