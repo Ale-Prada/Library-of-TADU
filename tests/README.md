@@ -21,5 +21,9 @@ Run the automated tests described in the main README. No additional dependencies
 | T13 | Export when the working directory cannot be written | A helpful error appears; the application remains usable. |
 | T14 | Export in CSV format | The file has a quoted header and correctly escaped fields. |
 | T15 | Enter an unknown format or invalid destination | The input is rejected or a useful save error appears; the application returns to the menu. |
+| T16 | Begin an export | The preview shows format, destination, and book count before writing. |
+| T17 | Cancel at the preview or decline an overwrite | No file is written or changed. |
+| T18 | Confirm an overwrite | The existing file is replaced with the current export. |
+| T19 | Use a folder or inaccessible path as the destination | A useful recovery message appears and the application returns to the menu. |
 
 For each new milestone, add test cases and record expected results, actual results, and PASS/FAIL.
