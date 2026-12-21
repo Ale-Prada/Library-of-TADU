@@ -96,7 +96,7 @@ public class Main {
         } catch (IllegalArgumentException ex) {
             System.out.println("Invalid file path. Enter a valid file name or path and try again.");
         } catch (IOException | SecurityException ex) {
-            System.out.println("Could not write the export. Check that the destination folder exists and is writable, then try again.");
+            System.out.println("Could not write the export. Check that the destination is a file inside an existing, writable folder, then try again.");
         }
     }
 

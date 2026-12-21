@@ -1,6 +1,14 @@
 import library.Book;
 import library.CatalogExporter;
 import library.Library;
+import library.Main;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -33,7 +41,166 @@ public class LibraryTest {
         check(invalid && library.list().size() == 1, "Rejecting an empty title");
         testTextExport();
         testExportFailureDoesNotDamageCatalog();
+        testConfigurableExport();
+        testInvalidFormatAndDestination();
+        testPreviewAndCancellation();
+        testOverwriteProtectionAndWriteFailure();
         System.out.println(tests + " tests passed.");
+    }
+
+    private static String runConsole(String input) throws Exception {
+        java.io.InputStream originalInput = System.in;
+        PrintStream originalOutput = System.out;
+        ByteArrayOutputStream captured = new ByteArrayOutputStream();
+        try {
+            System.setIn(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
+            System.setOut(new PrintStream(captured, true, StandardCharsets.UTF_8));
+            Main.main(new String[0]);
+            return captured.toString(StandardCharsets.UTF_8);
+        } finally {
+            System.setIn(originalInput);
+            System.setOut(originalOutput);
+        }
+    }
+
+    private static void testOverwriteProtectionAndWriteFailure() throws Exception {
+        Path directory = Files.createTempDirectory("library-export-overwrite");
+        Path target = directory.resolve("existing.txt");
+        try {
+            Library catalog = new Library();
+            Book book = catalog.add("Current book", "Current author");
+            catalog.lend(book.id(), "Borrower");
+            Files.writeString(target, "keep this file", StandardCharsets.UTF_8);
+
+            CatalogExporter.ExportResult declined = CatalogExporter.exportWithConfirmation(
+                    catalog.list(), target, ExportFormat.TEXT, new CatalogExporter.Confirmation() {
+                        @Override
+                        public boolean confirmExport(ExportPreview preview) { return true; }
+                        @Override
+                        public boolean confirmOverwrite(ExportPreview preview) { return false; }
+                    });
+            check(declined == CatalogExporter.ExportResult.OVERWRITE_DECLINED
+                            && Files.readString(target, StandardCharsets.UTF_8).equals("keep this file"),
+                    "Declining overwrite preserves existing file contents");
+
+            CatalogExporter.ExportResult confirmed = CatalogExporter.exportWithConfirmation(
+                    catalog.list(), target, ExportFormat.TEXT, new CatalogExporter.Confirmation() {
+                        @Override
+                        public boolean confirmExport(ExportPreview preview) { return true; }
+                        @Override
+                        public boolean confirmOverwrite(ExportPreview preview) { return true; }
+                    });
+            check(confirmed == CatalogExporter.ExportResult.EXPORTED
+                            && Files.readString(target, StandardCharsets.UTF_8)
+                                    .equals(CatalogExporter.serialize(catalog.list(), ExportFormat.TEXT)),
+                    "Confirmed overwrite writes the current catalog snapshot");
+
+            boolean writeFailed = false;
+            try {
+                CatalogExporter.exportWithConfirmation(catalog.list(), directory, ExportFormat.CSV,
+                        new CatalogExporter.Confirmation() {
+                            @Override
+                            public boolean confirmExport(ExportPreview preview) { return true; }
+                            @Override
+                            public boolean confirmOverwrite(ExportPreview preview) { return true; }
+                        });
+            } catch (java.io.IOException ex) {
+                writeFailed = true;
+            }
+            check(writeFailed && catalog.list().size() == 1,
+                    "A write failure is reported while the catalog remains available");
+            String console = runConsole("6\n1\n" + directory + "\ny\ny\n0\n");
+            check(console.contains("Could not write the export. Check that the destination is a file inside an existing, writable folder")
+                            && console.contains("1. List books"),
+                    "The console explains a save failure and returns to the menu");
+        } finally {
+            Files.deleteIfExists(target);
+            Files.deleteIfExists(directory);
+        }
+    }
+
+    private static void testPreviewAndCancellation() throws Exception {
+        Path directory = Files.createTempDirectory("library-export-preview");
+        Path target = directory.resolve("preview.csv");
+        try {
+            Library catalog = new Library();
+            catalog.add("Previewed", "Writer");
+            final ExportPreview[] seenPreview = new ExportPreview[1];
+            CatalogExporter.ExportResult result = CatalogExporter.exportWithConfirmation(
+                    catalog.list(), target, ExportFormat.CSV, new CatalogExporter.Confirmation() {
+                        @Override
+                        public boolean confirmExport(ExportPreview preview) {
+                            seenPreview[0] = preview;
+                            return false;
+                        }
+
+                        @Override
+                        public boolean confirmOverwrite(ExportPreview preview) {
+                            throw new AssertionError("An overwrite prompt is not expected for a cancelled export.");
+                        }
+                    });
+            check(seenPreview[0] != null
+                            && seenPreview[0].format() == ExportFormat.CSV
+                            && seenPreview[0].destination().equals(target.toAbsolutePath().normalize())
+                            && seenPreview[0].bookCount() == 1,
+                    "Preview includes format, normalized target, and book count");
+            check(result == CatalogExporter.ExportResult.CANCELLED && !Files.exists(target),
+                    "Cancelling a new export does not create a file");
+        } finally {
+            Files.deleteIfExists(target);
+            Files.deleteIfExists(directory);
+        }
+    }
+
+    private static void testInvalidFormatAndDestination() throws Exception {
+        boolean invalidFormat = false;
+        try {
+            ExportFormat.fromChoice("9");
+        } catch (IllegalArgumentException ex) {
+            invalidFormat = true;
+        }
+        check(invalidFormat, "Rejecting an unsupported export format selection");
+
+        Path directory = Files.createTempDirectory("library-invalid-export-target");
+        try {
+            Library catalog = new Library();
+            catalog.add("Book", "Author");
+            boolean writeFailed = false;
+            try {
+                CatalogExporter.export(catalog.list(), directory, ExportFormat.CSV);
+            } catch (java.io.IOException ex) {
+                writeFailed = true;
+            }
+            check(writeFailed, "Reporting a CSV write failure for a non-file destination");
+        } finally {
+            Files.deleteIfExists(directory);
+        }
+    }
+
+    private static void testConfigurableExport() throws Exception {
+        Path directory = Files.createTempDirectory("library-configurable-export");
+        Path textFile = directory.resolve("selected-catalog.txt");
+        Path csvFile = directory.resolve("selected-catalog.csv");
+        try {
+            Library catalog = new Library();
+            Book book = catalog.add("The \"Quoted\", Book", "Writer, Jr.");
+            catalog.lend(book.id(), "Alex \"A.\"");
+            CatalogExporter.export(catalog.list(), textFile, ExportFormat.TEXT);
+            CatalogExporter.export(catalog.list(), csvFile, ExportFormat.CSV);
+
+            String text = Files.readString(textFile, StandardCharsets.UTF_8);
+            check(Files.exists(textFile) && text.contains("1 | The \"Quoted\", Book | Writer, Jr. | Lent to Alex \"A.\""),
+                    "Writing text export to the selected destination");
+            String csv = Files.readString(csvFile, StandardCharsets.UTF_8);
+            String expectedCsv = "\"ID\",\"Title\",\"Author\",\"Status\"\n"
+                    + "\"1\",\"The \"\"Quoted\"\", Book\",\"Writer, Jr.\",\"Lent to Alex \"\"A.\"\"\"\n";
+            check(Files.exists(csvFile) && csv.equals(expectedCsv),
+                    "Writing escaped CSV fields and loan status to the selected destination");
+        } finally {
+            Files.deleteIfExists(textFile);
+            Files.deleteIfExists(csvFile);
+            Files.deleteIfExists(directory);
+        }
     }
 
     private static void testExportFailureDoesNotDamageCatalog() throws Exception {
