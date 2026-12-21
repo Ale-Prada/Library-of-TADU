@@ -66,6 +66,28 @@ public class Main {
         }
     }
 
+    private static void exportCatalog(Scanner input, Library library) {
+        System.out.println("Export format:\n1. Plain text\n2. CSV");
+        ExportFormat format;
+        try {
+            format = ExportFormat.fromChoice(read(input, "Choose a format: "));
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Invalid format. " + ex.getMessage());
+            return;
+        }
+
+        String requestedPath = read(input, "Output file name/path (blank for " + format.defaultFilename() + "): ").strip();
+        try {
+            Path destination = Path.of(requestedPath.isEmpty() ? format.defaultFilename() : requestedPath);
+            CatalogExporter.export(library.list(), destination, format);
+            System.out.println(format.displayName() + " catalog exported to " + destination.toAbsolutePath().normalize());
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Invalid file path. Enter a valid file name or path and try again.");
+        } catch (IOException | SecurityException ex) {
+            System.out.println("Could not write the export. Check that the destination folder exists and is writable, then try again.");
+        }
+    }
+
     private static String read(Scanner input, String prompt) {
         System.out.print(prompt);
         return input.nextLine();
