@@ -45,7 +45,15 @@ public class Main {
                             int id = Integer.parseInt(read(input, "ID: "));
                             System.out.println(library.remove(id) ? "Book removed." : "Book not found or currently on loan.");
                         }
-                        case "6" -> exportCatalog(input, library);
+                        case "6" -> {
+                            Path destination = Path.of(CatalogExporter.DEFAULT_TEXT_FILENAME);
+                            try {
+                                CatalogExporter.exportText(library.list(), destination);
+                                System.out.println("Catalog exported to " + destination.toAbsolutePath().normalize());
+                            } catch (IOException | SecurityException ex) {
+                                System.out.println("Could not write the export. Check that the working directory is writable, then try again.");
+                            }
+                        }
                         case "0" -> { System.out.println("Goodbye."); return; }
                         default -> System.out.println("Invalid option.");
                     }

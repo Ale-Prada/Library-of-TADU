@@ -13,52 +13,17 @@ public final class CatalogExporter {
 
     private CatalogExporter() { }
 
-    /** Writes a UTF-8 snapshot, replacing an earlier export if present. */
-    public static void export(List<Book> books, Path destination, ExportFormat format) throws IOException {
-        Files.writeString(destination, serialize(books, format), StandardCharsets.UTF_8,
-                StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
-    }
-
-    /** Keeps the simple text-export entry point for callers that need the initial default. */
+    /** Writes a UTF-8 plain-text snapshot, replacing an earlier export if present. */
     public static void exportText(List<Book> books, Path destination) throws IOException {
-        export(books, destination, ExportFormat.TEXT);
-    }
-
-    public static String serialize(List<Book> books, ExportFormat format) {
-        return switch (format) {
-            case TEXT -> serializeText(books);
-            case CSV -> serializeCsv(books);
-        };
-    }
-
-    private static String serializeText(List<Book> books) {
         StringBuilder content = new StringBuilder("ID | Title | Author | Status\n");
         for (Book book : books) {
             content.append(book.id()).append(" | ")
                     .append(book.title()).append(" | ")
                     .append(book.author()).append(" | ")
-                    .append(status(book))
+                    .append(book.isAvailable() ? "Available" : "Lent to " + book.borrower())
                     .append('\n');
         }
-        return content.toString();
-    }
-
-    private static String serializeCsv(List<Book> books) {
-        StringBuilder content = new StringBuilder("\"ID\",\"Title\",\"Author\",\"Status\"\n");
-        for (Book book : books) {
-            content.append(csv(String.valueOf(book.id()))).append(',')
-                    .append(csv(book.title())).append(',')
-                    .append(csv(book.author())).append(',')
-                    .append(csv(status(book))).append('\n');
-        }
-        return content.toString();
-    }
-
-    private static String status(Book book) {
-        return book.isAvailable() ? "Available" : "Lent to " + book.borrower();
-    }
-
-    private static String csv(String value) {
-        return "\"" + value.replace("\"", "\"\"") + "\"";
+        Files.writeString(destination, content, StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
     }
 }
