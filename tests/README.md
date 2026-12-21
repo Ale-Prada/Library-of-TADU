@@ -19,5 +19,7 @@ Run the automated tests described in the main README. No additional dependencies
 | T11 | Export a catalog with available and lent books | `library-export.txt` contains the header, book details, and availability/borrower status in UTF-8. |
 | T12 | Export an empty catalog | The file contains its header and no book rows. |
 | T13 | Export when the working directory cannot be written | A helpful error appears; the application remains usable. |
+| T14 | Export in CSV format | The file has a quoted header and correctly escaped fields. |
+| T15 | Enter an unknown format or invalid destination | The input is rejected or a useful save error appears; the application returns to the menu. |
 
 For each new milestone, add test cases and record expected results, actual results, and PASS/FAIL.
