@@ -10,4 +10,4 @@ The program is divided into three classes to separate the interface, data, and b
 
 `Main` calls methods on `Library`; this class uses a `LinkedHashMap<Integer, Book>` to store books and preserve insertion order. A book is available when `borrower` is `null`. When a book is lent or returned, a new record is created with the updated status. IDs are sequential and are not reused during a run.
 
-Data is stored in memory. This version does not implement search, categories, return deadlines, or disk persistence. These are possible improvements, not mandatory requirements: each student should devise three original improvements for Challenge 1.2.
+Data is stored in memory. The catalog export is a separate snapshot written to disk; it does not load data back into the application. The exporter serializes the current book records and reports file-system errors to the console interface. Search, categories, and return deadlines are not implemented. These are possible improvements, not mandatory requirements: each student should devise three original improvements for Challenge 1.2.
